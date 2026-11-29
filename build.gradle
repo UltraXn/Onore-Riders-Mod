@@ -7,6 +7,7 @@ plugins {
     id 'com.diffplug.spotless' version '7.0.2'
     id 'com.github.spotbugs' version '6.1.7'
     id 'net.ltgt.errorprone' version '4.1.0'
+    id "org.jetbrains.kotlin.kapt" version '2.0.21'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -135,6 +136,7 @@ dependencies {
 
     // Google Error Prone
     errorprone "com.google.errorprone:error_prone_core:2.36.0"
+    testImplementation 'org.jetbrains.kotlin:kotlin-test'
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

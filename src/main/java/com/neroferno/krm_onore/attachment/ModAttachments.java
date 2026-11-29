@@ -1,26 +1,30 @@
 package com.neroferno.krm_onore.attachment;
 
 import com.neroferno.krm_onore.KRMRevoMod;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-import java.util.function.Supplier;
+public final class ModAttachments {
 
-@SuppressWarnings("null")
-public class ModAttachments {
-    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, KRMRevoMod.MODID);
+    public static final DeferredRegister<AttachmentType<?>> REGISTER =
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, KRMRevoMod.MODID);
 
-    // 1-slot inventory for the equipped Rider driver.
-    public static final Supplier<AttachmentType<ItemStackHandler>> RIDER_INVENTORY = ATTACHMENT_TYPES.register("rider_inventory",
-            () -> AttachmentType.serializable(() -> new ItemStackHandler(1)).copyOnDeath().build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<RiderPlayerData>> RIDER_DATA =
+            REGISTER.register("rider_data", () -> AttachmentType.serializable(RiderPlayerData::new).build());
 
-    // Rider Energy (Henshin Gauge)
-    public static final Supplier<AttachmentType<RiderEnergyData>> RIDER_ENERGY = ATTACHMENT_TYPES.register("rider_energy",
-            () -> AttachmentType.serializable(RiderEnergyData::new).copyOnDeath().build());
+    private ModAttachments() {}
 
-    // Rider State (Transformation & Combat runtime state)
-    public static final Supplier<AttachmentType<RiderStateData>> RIDER_STATE = ATTACHMENT_TYPES.register("rider_state",
-            () -> AttachmentType.serializable(RiderStateData::new).copyOnDeath().build());
+    public static RiderPlayerData get(Player player) {
+        RiderPlayerData data = player.getData(RIDER_DATA);
+        data.bindPlayer(player);
+        return data;
+    }
+
+    public static void register(IEventBus modEventBus) {
+        REGISTER.register(modEventBus);
+    }
 }

@@ -5,16 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "krm_revo.refmap.json",
   "mixins": [
-    "WeaponRegistryMixin",
-    "WeaponRegistryAccessor"
-  ],
-  "client": [
-    "client.ClientWeaponRegistryMixin",
-    "client.HumanoidArmorLayerMixin",
-    "client.CapeLayerMixin",
-    "client.ElytraLayerMixin",
-    "client.CustomHeadLayerMixin",
-    "client.PlayerRendererMixin"
+    "InventoryMenuMixin"
   ],
   "injectors": {
     "defaultRequire": 1
